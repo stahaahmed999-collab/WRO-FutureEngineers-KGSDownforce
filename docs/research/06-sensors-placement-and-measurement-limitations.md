@@ -16,11 +16,11 @@ Specular reflection, angles of incidence, edge effects, multiple returns, electr
 
 ## Two opposed camera fields of view
 
-V4 uses two Smart Cameras at matching height and approximately 45° downward inclination, physically facing opposite left and right directions. Their opposite directions make them useful for different track orientations. The source’s band() function selects camera 1 and right-side detection when dir = -1, otherwise camera 2 and left-side detection. Since band() is not called through the existing button path, this remains programmed intent, not a proven full obstacle selection sequence.
+V4 uses two Smart Cameras at matching height and approximately 45° downward inclination, physically facing opposite left and right directions. Their opposite directions make them useful for different track orientations. The source’s band() function selects camera 1 and right-side detection when dir = -1, otherwise camera 2 and left-side detection. The team reports successful camera recognition and at least one individual reverse-and-turn avoidance sequence, but the supplied V6 lacks a reachable `band()` startup path. These are separate evidence classes: physical team demonstrations and currently auditable script behavior.
 
 ## Color semantics are not fully encoded
 
-The team describes red avoidance when clockwise and green avoidance when counterclockwise. However, the actual source calls detect_sign_location(2, ...) with the same target identifier and contains no explicit red-vs-green conditional. It is not possible to assert independent color-dependent path selection from this source alone. Training the cameras and verifying the meaning of sign identifier 2 are necessary integration steps.
+The team describes red avoidance when clockwise and green avoidance when counterclockwise. However, the actual source calls detect_sign_location(2, ...) with the same target identifier and contains no explicit red-vs-green conditional. It is not possible to assert independent color-dependent path selection from this source alone. The team reports that both cameras have independently recognized trained red and green WRO pillars. The code nevertheless does not expose a documented direction-specific red/green identifier map: verifying how sign identifier 2 is configured remains necessary.
 
 ## Sensor values and units
 

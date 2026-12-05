@@ -221,9 +221,10 @@ def band():
 
 @event.is_press("a")
 def on_button_a():
-    state_2_alt()
-    return
-    band()  # unreachable in supplied code
+    if mbuild.ultrasonic2.get(FRONT_SENSOR) >= 15:
+        khula()
+    else:
+        band()
 
 @event.is_press("a")
 def line():

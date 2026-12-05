@@ -4,7 +4,7 @@
 
 ## Mission and competition context
 
-Team KGS Downforce developed an autonomous vehicle for WRO Future Engineers 2026. The project documents progressive design work, not simply a finished robot. The Open Challenge has a reported history of completed physical runs. The Obstacle Challenge combines working pieces of perception and turning with unresolved stopping slip and integrated control. A reader should be able to distinguish what the team built, what it observed, what the currently supplied program can execute, and what remains a proposal.
+Team KGS Downforce developed an autonomous vehicle for WRO Future Engineers 2026. The project documents progressive design work, not simply a finished robot. The Open Challenge has a reported history of completed physical runs, including automatic stopping after correction of double-counted floor markers. The team describes the on-robot current combined software as functional, although the pasted V6 source does not itself expose the expected startup dispatcher. The Obstacle Challenge combines working pieces of perception and turning with unresolved stopping slip and integrated control. A reader should be able to distinguish what the team built, what it observed, what the currently supplied program can execute, and what remains a proposal.
 
 ## Engineering objectives and constraints
 

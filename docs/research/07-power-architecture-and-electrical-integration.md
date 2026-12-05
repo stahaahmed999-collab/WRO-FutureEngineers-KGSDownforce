@@ -12,7 +12,7 @@ Summing nominal energy is useful for inventory, but does not mean any one camera
 
 ## Regulator and output limitations
 
-The camera power modules are specified by the team as 5 V regulated, with around 1.5 A normal and 2 A peak output. These are module ratings, not measured camera current draw. A genuine current budget requires recorded consumption in actual camera modes and at the selected voltage; therefore no precise camera runtime or whole-robot operating time should be claimed as measured.
+The camera power modules are specified by the team as 5 V regulated, with around 1.5 A normal and 2 A peak output. These are module ratings, not measured camera current draw. The team reports approximately one hour of operating time from the main battery. Exact camera runtime remains unknown: 5 V × 1.5 A is a supply capability, not measured Smart Camera consumption; it must not be used as if it were the camera load.
 
 ## Electrical checks
 

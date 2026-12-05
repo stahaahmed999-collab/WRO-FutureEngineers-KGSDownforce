@@ -9,12 +9,12 @@ CyberPi starts
 Button A event handler 1
   -> state_2_alt(): gyro-gated corner only
   -> return
-  X  band() is unreachable after return
+  +  Front ultrasonic >= 15 cm: khula(); otherwise: band()
 
 Button A event handler 2
   -> line(): count 12 Quad RGB marker transitions
 
-Not called by event handler:
+Invoked by the restored button-A mode dispatcher:
   khula() -> state_1() -> state_2_alt() + state_3_khula() loop
   band() -> state_3_band() -> optional camera detection -> manuever()
 ```
@@ -34,7 +34,7 @@ Not called by event handler:
 | Potential problem | Current source evidence | Proposed verification |
 |---|---|---|
 | Open routine cannot launch | No call to `khula()` | Wire a single explicit mode entry and test |
-| Obstacle routine unreachable | `return` before `band()` | Remove unreachable branch in a future development copy |
+| Obstacle state initialization | `band()` does not itself call `state_1()`; `oppsensor` starts at 0 | Initialize navigation state before wall following and verify on robot |
 | Button collision | Two handlers for `@event.is_press("a")` | Consolidate handler design and test event scheduling |
 | Undefined side sensor | `oppsensor=0` before `state_1()` | Require initialization as a precondition |
 | Unbounded motion | Gyro/ultrasonic while loops lack timeout | Add motor-stop safety deadlines |

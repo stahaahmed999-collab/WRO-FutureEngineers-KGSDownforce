@@ -11,7 +11,7 @@ Team Downforce documents four physical autonomous-vehicle versions, the final V4
 
 ## Full technical library — extended engineering studies
 
-These 14 stand-alone chapters expand the engineering rationale, calculations, code interpretation, repeatability, failure analysis, and evidence limitations beyond the main README. This is the primary detailed reading path for judges.
+These 17 stand-alone chapters expand the engineering rationale, calculations, code interpretation, repeatability, failure analysis, and evidence limitations beyond the main README. This is the primary detailed reading path for judges.
 
 - **Project framing and evidence integrity:** [Read the extended study](docs/research/01-project-framing-and-evidence-integrity.md)
 - **Design evolution: V1, V2, V3 and V4:** [Read the extended study](docs/research/02-design-evolution-v1-v2-v3-and-v4.md)
@@ -27,6 +27,9 @@ These 14 stand-alone chapters expand the engineering rationale, calculations, co
 - **Code history, state machine and source audit:** [Read the extended study](docs/research/12-code-history-state-machine-and-source-audit.md)
 - **Assembly sequence and reproduction verification:** [Read the extended study](docs/research/13-assembly-sequence-and-reproduction-verification.md)
 - **Evidence matrix and future test plans:** [Read the extended study](docs/research/14-evidence-matrix-and-future-test-plans.md)
+- **December verification: batteries, sensors and camera validation:** [Read the extended study](docs/research/15-december-verification-batteries-sensors-and-camera-validation.md)
+- **December verification: obstacle braking, heading and working demonstrations:** [Read the extended study](docs/research/16-december-verification-obstacle-braking-heading-and-working-demonstrations.md)
+- **Reproducibility, team roles, schedule and judging evidence:** [Read the extended study](docs/research/17-reproducibility-team-roles-schedule-and-judging-evidence.md)
 
 - [Evidence matrix and claim traceability](docs/EVIDENCE_MATRIX.md)
 - [V6 function and state deep dive](code/V6_DEEP_DIVE.md)
@@ -133,7 +136,7 @@ The two Smart Cameras point sideways in opposite directions and down at 45°. Th
 
 ## Software audit / source integrity
 
-[`WRO26v6.py`](code/latest-submitted/WRO26v6.py) is the **latest supplied December 2026 code transcription**. It parses as Python but has not been run on mBot hardware. In particular, **duplicate button A handlers**, an unreachable call to `band()`, default `oppsensor=0`, no automatic mode selection, the 29° correction, and `spd=40` despite the 50 RPM optimization need attention. The code is preserved as given to record genuine progress. Details: [Software audit](code/README.md).
+[`WRO26v6.py`](code/latest-submitted/WRO26v6.py) is the **latest supplied December 2026 code transcription**. The team reports physically testing the restored button-A mode selector successfully. Remaining issues include **duplicate button A handlers**, the dependence of Obstacle mode on prior navigation-state initialization (`oppsensor=0` initially), the 29° correction, and `spd=40` despite the experimentally preferred 50 setting. The code is preserved as given to record genuine progress. Details: [Software audit](code/README.md).
 
 ## Build from scratch
 
@@ -460,7 +463,7 @@ Exact hidden fastener hole positions and undisclosed beam models are **proposed*
 
 ### Unresolved implementation issues in supplied V6
 1. `@event.is_press("a")` decorates **two** handlers, `on_button_a()` and `line()`; resulting event dispatch requires device testing.
-2. `on_button_a()` calls `state_2_alt()` and then immediately `return`s, so its `band()` call cannot execute.
+2. The latest `on_button_a()` reads front ultrasonic port 2: readings ≥15 cm call `khula()` (Open); lower readings call `band()` (Obstacle). The team reports the selector worked in a physical test.
 3. `band()` omits `state_1()` and starts with `oppsensor=0`, which is not one of the documented sensor ports. `dir` defaults to -1, bypassing automatic selection until `state_1()` runs.
 4. Requested **Open vs Obstacle automatic selection from front ultrasonic** is not implemented in this paste.
 5. User-reported best calibration is a 30° tilt; new source uses `TILT=math.radians(29)` and `diff / cos(TILT)`, which is **not identical** to the previous roll/yaw mixing formula. Its actual accuracy needs checking.
@@ -511,7 +514,7 @@ These diagrams are stored as independent PNG files to prevent GitHub's Mermaid l
 
 ### Before attempting a build or running software
 
-The proposed assembly PDF is a reconstruction aid, not a verified kit-level CAD plan. Inspect actual Makeblock hole spacing, steering clearance, fastener lengths, and wiring before powering motors. Review the latest V6 file before operating: duplicate button handlers, incomplete mode selection and unbounded waits have not been resolved.
+The proposed assembly PDF is a reconstruction aid, not a verified kit-level CAD plan. Inspect actual Makeblock hole spacing, steering clearance, fastener lengths, and wiring before powering motors. Review the latest V6 file before operating: duplicate button handlers, obstacle-state initialization and unbounded waits still warrant review; the mode selector itself has been restored.
 
 
 ## December 2026 V6 source audit — read before using the code
@@ -520,9 +523,25 @@ The combined V6 program is in [`code/latest-submitted/WRO26v6.py`](code/latest-s
 
 - Source uses `spd = 40` for wall-following, 29° `TILT`, and ±30° corner steering commands.
 - Although team testing selected 50 RPM and a 30° gyro compensation as preferred settings, these values **do not override the actual code**.
-- **Critical source gap:** `khula()` (full Open loop) is not called by the supplied events. The only operational statement in `on_button_a()` is `state_2_alt()` because a `return` precedes `band()`.
-- Two event handlers share button A; obstacle operation remains unfinished. The team-reported successful Open runs may have used a different active launch path or earlier flashed version.
+- **Current V6 startup:** button A dispatches to `khula()` at front ultrasonic readings ≥15 cm and `band()` below 15 cm. The team reports successful physical selection testing; two button-A decorators and uninitialized obstacle navigation state still need verification.
+- Two event handlers share button A; obstacle operation remains unfinished. The newly restored selector was reportedly physically tested and works, but complete obstacle-course behavior has not been validated.
 - The five-second sleep occurs **between floor-line counts**; it is not a coded five-second drive after the last line. The finish uses `mbot2.straight(50)`.
 
 These issues are disclosed to keep the robot report reproducible and code-faithful.
 
+
+## December 2026 — supplementary verified team responses
+
+- **Main battery:** integrated mBot2 shield battery, USB-C charging, roughly **one hour** of operation (team estimate). No reported resets or serious power dropout.
+- **Power modules:** two independent camera batteries, each **3.515 Wh nominal**. A **5 V / 1.5 A output rating** is a supply limit, not the camera current draw; no measured camera runtime is available.
+- **Ultrasonic wiring:** three ultrasonic modules interconnected/daisy-chained through Makeblock I2C cables, with one upstream link to the controller, not three independent home-run cables. Older faulty sensors were replaced; the team did not perform ruler-based error calibration.
+- **Cameras:** opposite-facing at matching height and **45° down** after camera-angle field-of-view trials; both were trained using real red and green WRO pillars.
+- **Obstacle turn issue:** approximately **1 cm** extra braking travel and around **5°** extra rotation were observed; latest stop-and-turn outcomes reported **greater than 93° and less than 110°** for nominal 90° commands. This replaces any suggestion that ±1.75° is the present obstacle-turn accuracy. The earlier 113-turn calibration study is a separate experiment.
+- **Coin ballast:** the under-motor **125 g** coin stack reportedly reduced erroneous turn angle by roughly **1°**, with no displacement after ten laps. This is a rough observation, not a controlled statistical effect.
+- **Robot evidence:** successful individual camera recognition and at least one avoidance maneuver were team-reported; a full complete Obstacle Challenge run was not established.
+- **Code-first caveat:** latest V6 contains a reachable front-ultrasonic automatic mode dispatcher and the team reports it tested successfully. Duplicate button-A handlers and obstacle-mode state dependencies remain; do not infer that the complete Obstacle Challenge is validated.
+- **Team & development:** shared programming, largest code contribution from **Ziyad**; physical progression **June V1 → July V2 → August–September V3 → October–December V4**. The team reports a live GitHub repository with historical commits and successful full rebuilds; commit IDs were not supplied.
+
+![Team KGS Downforce — original team photograph](media/team.jpeg)
+
+See [December verification: batteries and sensors](docs/research/15-december-verification-batteries-sensors-and-camera-validation.md), [obstacle heading and braking](docs/research/16-december-verification-obstacle-braking-heading-and-working-demonstrations.md), and [reproducibility and team history](docs/research/17-reproducibility-team-roles-schedule-and-judging-evidence.md).

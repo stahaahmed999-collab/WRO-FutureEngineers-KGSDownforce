@@ -20,7 +20,7 @@ A second button-A event handler continuously monitors the Quad RGB sensor’s ge
 
 ## Source-specific launch-path caveat
 
-The current V6 file defines khula() but never invokes it from @event.start or a button. on_button_a() calls state_2_alt(), then return, leaving band() unreachable. A second @event.is_press("a") handler is defined for line counting. Thus the full Open algorithm exists in source, but the current pasted file does not itself demonstrate a launch path for complete Open travel. The historic physical success report and the present source’s call graph remain separate forms of evidence.
+The updated V6 now launches `khula()` from the first button-A handler when the front ultrasonic sensor reports at least 15 cm, or `band()` otherwise. The team reports physical verification of this selector. A second `@event.is_press("a")` handler is still defined for line counting; the interaction between the two handlers and complete Obstacle Challenge behavior should be tested separately.
 
 ## What a finish command means
 

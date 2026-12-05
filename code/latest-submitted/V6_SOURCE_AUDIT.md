@@ -30,14 +30,14 @@
 - `manuever()` (original spelling retained) carries out a multi-stage four-steer-turn sequence, with straight travel of 4 and 15.67 between turns; turning `while` loops have **no timeout**. The first reference is set to `straight_ang` rather than a fresh yaw reading.
 - `state_1()` starts with 30 motor command, waits for a side ultrasonic reading above 120, chooses direction and wall sensor, moves at command 50 until the front ultrasonic drops below 50.
 - `state_2()` is a timed servo-turn alternative (forward 50 for 1.8). Defined but not invoked in the supplied start path.
-- `state_2_alt()` executes an approximately 80° gyro-gated corner turn at command 15, stops, and centers steering. This is what button A calls in this source.
+- `state_2_alt()` executes an approximately 80° gyro-gated corner turn at command 15, stops, and centers steering. The latest button-A handler now calls `khula()` or `band()` using front ultrasonic port 2; this single-corner function remains callable from the Open navigation loop.
 - `state_3_khula()` performs Open wall-tracking at `spd=40`, using five steering bands; finishes when the front sensor is below 50.
 - `state_3_band()` performs obstacle-mode wall tracking, checks camera detection, commands stop / reverse 14 / `manuever()` / forward 13 / resume. Its physical reliability is not demonstrated.
 - `sens_init()` continuously displays three ultrasonic sensor readings.
 - `on_start()` centers the servo and sets ultrasonic LED brightness.
 - `khula()` is the intended Open navigation loop, starting with `state_1()` and alternating turn and wall-following, stopping after `sublevel >= 12`; **there is no event/call that invokes it in this source**.
 - `band()` is the intended obstacle navigation loop, with direction-based camera selection and camera color mode, but its proposed corner startup remains commented.
-- `on_button_a()` calls only `state_2_alt()`; the `return` makes the subsequent `band()` call unreachable.
+- `on_button_a()` selects `khula()` if front ultrasonic distance is ≥15 cm and `band()` otherwise; the team reports physically verifying this selection.
 - `line()` is a second button-A event handler. It counts `get_line_sta('all', 1)` transitions and sleeps five seconds after each count.
 - `on_button_b()` stops other jobs/motors, centers servo, resets heading and line count, resets ultrasonic lights.
 - Joystick up/right/left support sensor readouts or yaw reset.
@@ -45,7 +45,7 @@
 ## Integration blockers (not yet resolved)
 
 1. **Open mode is not reachable from a button or start event.** `khula()` is defined but never called.
-2. **Obstacle mode is not reachable from the button-A handler.** `band()` occurs after `return`.
+2. **Obstacle mode now has a reachable launch path.** However, `band()` may enter with `oppsensor=0` and `dir=-1` unless state initialization is performed earlier; end-to-end obstacle behavior remains unverified.
 3. **Button A has two handlers** (`on_button_a` and `line`); actual concurrency/priority is SDK dependent.
 4. `band()` does not call `state_1()`. If manually invoked, initial `oppsensor=0` and `dir=-1` remain until established elsewhere.
 5. No code automatically chooses Open versus Obstacle from initial parking/front range despite the team's proposed strategy.

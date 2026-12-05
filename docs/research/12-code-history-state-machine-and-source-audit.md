@@ -8,7 +8,7 @@ The repository preserves WRO26v1.py through WRO26v6.py and earlier mBlock projec
 
 ## Event-driven execution model
 
-CyberPi code uses event decorators to trigger startup, button and joystick handlers. A named function is not automatically called merely because it is defined. Therefore call graph reachability is an engineering requirement. In V6, on_start centers the steering and illuminates ultrasonics; no mode dispatcher invokes khula() or band(). The button-A handler performs one corner action and returns. A second button-A handler runs the line counter, raising concurrency questions.
+CyberPi code uses event decorators to trigger startup, button and joystick handlers. A named function is not automatically called merely because it is defined. Therefore call graph reachability is an engineering requirement. In updated V6, on_start centers the steering and illuminates ultrasonics; the button-A handler now dispatches to khula() or band() using a 15 cm front-ultrasonic threshold. The team reports testing the selector. A second button-A handler still runs the line counter, raising concurrency questions. Obstacle navigation state is not initialized automatically inside band().
 
 ## State and variable meaning
 
