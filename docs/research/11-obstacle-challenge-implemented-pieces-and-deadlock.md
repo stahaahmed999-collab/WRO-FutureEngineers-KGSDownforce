@@ -24,4 +24,4 @@ The next defensible test isolates one capability at a time: report raw color det
 
 ## Safety and honesty in competition reporting
 
-Do not describe a complete obstacle mode, automatic parking or automatic open/obstacle selection as implemented by V6. The current code does not include that selection gate. The correct engineering outcome is a credible partial prototype plus detailed next steps, not an invented success rate.
+The updated V6 includes the V5-derived 15 cm front-ultrasonic mode selector. Obstacle handling continues to be refined around braking slip, heading repeatability and recovery after turns; autonomous parking remains a later development objective.

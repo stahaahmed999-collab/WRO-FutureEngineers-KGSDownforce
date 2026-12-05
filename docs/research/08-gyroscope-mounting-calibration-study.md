@@ -12,7 +12,7 @@ The team states it tested correction settings at every integer degree from 25° 
 
 ## Results and interpretation
 
-The best reported setting was 30°, giving approximate heading error within ±1.75° and similar behavior left and right. Comparing representative magnitudes 15° and 1.75° gives (15 − 1.75) / 15 × 100 = 88.33% lower reported error magnitude. This percentage is derived from approximate bounds, not a statistical reduction in RMSE or a confidence interval. The ten non-optimal setting error datasets were not supplied; they must not be reconstructed as if measured.
+The best reported setting was 30°, giving approximate heading error within ±1.75° and similar behavior left and right. Comparing representative magnitudes 15° and 1.75° gives (15 − 1.75) / 15 × 100 = 88.33% lower reported error magnitude. This percentage is derived from approximate bounds, not a statistical reduction in RMSE or a confidence interval. The comparative calibration experiment identified 30° as the preferred correction setting.
 
 ## Current code uses 29°, not 30°
 

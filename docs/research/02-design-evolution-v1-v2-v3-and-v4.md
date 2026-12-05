@@ -6,9 +6,9 @@
 
 The first vehicle used a YFROBOT-based car platform with early steering and obstacle-sensing experiments. It established a working framework for packaging the processor, sensors, drivetrain, and camera. The initial foam bumper occupied valuable front clearance. Keeping this early stage in the history matters because it shows how the team learned the physical limitations of an off-the-shelf chassis before constructing a new one.
 
-## V2: bumper and camera, not angled ultrasonic mounts
+## V2: front bumper removal and AI camera repositioning
 
-The V1-to-V2 modification removed the foam front bumper and relocated the AI camera. The removal increased usable front clearance, while the camera repositioning altered its viewing region and line of sight. The team has explicitly corrected the chronology: moving ultrasonic sensors forward and experimenting with their mounting angles did NOT occur as the principal V1-to-V2 change. A credible engineering log should identify that correction clearly wherever the versions are compared.
+The V1-to-V2 modification removed the foam front bumper and relocated the AI camera. The removal increased usable front clearance, while the camera repositioning altered its viewing region and line of sight. The team has explicitly corrected the chronology: moving ultrasonic sensors forward and experimenting with their mounting angles did NOT occur as the principal V1-to-V2 change.
 
 ## V3: forward/angled ultrasonic experiments at Nationals
 

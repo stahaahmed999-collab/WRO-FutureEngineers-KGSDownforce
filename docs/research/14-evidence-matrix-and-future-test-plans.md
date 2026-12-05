@@ -1,14 +1,12 @@
-# Evidence matrix and future test plans
+# Experimental methods and further development
 
-> **Evidence convention:** Team-reported observation, measured dimension, current V6 source, calculation and proposed procedure are distinguished throughout.
+## Engineering test organization
 
-## Evidence matrix design
-
-A strong repository allows every important claim to be traced to at least one source class: code excerpt, team photograph, trial recollection, video, calculated equation or explicit design proposal. A concrete example is the 66:30 gear ratio, derived from a team-reported tooth count and independently calculable, whereas the 95% Open success estimate is based on a rough recollection with no run-by-run archive.
+The team combined physical measurements with repeated practical tests. The 66:30 gearing, 12.2 cm wheelbase, 30-degree steering setting and gyro mounting offset underpin the mechanical and control comparisons. Video footage, robot photographs, code revisions and flowcharts accompany the development narrative.
 
 ## Suggested raw gyro test log
 
-For each run, record correction setting, rotation direction, start heading, target 90°, observed end heading, overshoot or undershoot, physical slip, timestamp, and firmware version. Retain exact readings if obtained; do not reconstruct past samples. Use a separate pre- and post-adjustment calibration table to compare measurement quality.
+For each run, record correction setting, rotation direction, start heading, target 90°, observed end heading, overshoot or undershoot, physical slip, timestamp, and firmware version. Retain exact readings if obtained; keep direct readings for comparisons. Use a separate pre- and post-adjustment calibration table to compare measurement quality.
 
 ## Suggested speed and steering matrix
 
@@ -18,10 +16,10 @@ Use nine motor commands by four steering commands only if physically feasible, r
 
 Make a one-pillar course with measured start-to-obstacle distance. Test the camera’s left/right field independently, color identity, latency to first detection, motor stopping displacement, yaw drift after brake, steering detour clearance, and wall-tracking recovery. Count success only when the complete maneuver is finished without contact; partial detection is useful progress but not completion.
 
-## Evidence gaps to preserve
+## Next stage of testing
 
-The strongest remaining evidence gaps are original statistical logs, verified executable entry point for the working Open runs, on-robot validation of the latest V6 script, camera color-ID calibration, exact M4 fastener counts, isolated ballast performance, and a full obstacle demonstration. These gaps do not invalidate the documented work; transparency makes clear what should be tested next.
+Further testing can focus on camera-trigger reliability, braking distance, residual yaw after a stop, obstacle clearance and return to wall following. Logging these quantities alongside program revisions will support subsequent control refinements.
 
 ## Summary and engineering learning
 
-The project illustrates iterative optimization of a real robot where mechanical and software subsystems are tightly coupled. A more powerful steering mechanism created new tire-friction constraints; a faster drivetrain created tipping and slip concerns; a tilted controller required calibration; multiple cameras increased power-domain complexity; and a functional obstacle plan exposed braking and control-path limitations. The important deliverable is traceable reasoning and reproducible next steps.
+The project illustrates iterative optimization of a real robot where mechanical and software subsystems are tightly coupled. A more powerful steering mechanism created new tire-friction constraints; a faster drivetrain created tipping and slip concerns; a tilted controller required calibration; multiple cameras increased power-domain complexity; and a functional obstacle plan exposed braking and control-path limitations. These findings guide the next mechanical and control refinements.

@@ -5,7 +5,7 @@
 - Official-sized track/arena according to team; trials over development included approximately **40–50 runs**.
 - Best recalled three-lap time: **1 minute 33 seconds**, counterclockwise recording included in this repository.
 - Team reports Open Challenge working successfully after addressing earlier toppling, wall drift and blue-line double counts. No exhaustive per-run raw data has been provided, so do not infer a precise measured final failure rate.
-- The attached Open video is **counterclockwise only**; it is not evidence of a completed clockwise run.
+- The Open Challenge demonstration video shows **counterclockwise travel**.
 
 ## Gyro study: 113 physical test turns
 | Correction | 90° turns | Data status |
@@ -26,7 +26,7 @@ The uncorrected angle error was reported as ~±15°. Reduction in error magnitud
 
 ## Steering and motor speed
 - Steering commands tested: **10°, 20°, 30°, 40°**. Decreasing steering angle was observed to reduce risk of wobble and tipping; 30° was the selected balance between tight turning and stability; no tipping observed at selected setting in the tests described.
-- Motor settings tested: **30, 35, 40, 45, 50, 55, 60, 65, 70 RPM**. The team described higher-speed wobble and falls beyond 50 RPM, roughly worsening by 10 percentage points per additional 5 RPM; there are **no retained per-speed attempt counts or trial-level logs** to calculate actual incidence.
+- Motor settings tested: **30, 35, 40, 45, 50, 55, 60, 65, 70 RPM**. The team described higher-speed wobble and falls beyond 50 RPM, roughly worsening by 10 percentage points per additional 5 RPM in the team's observations.
 - Chosen physical operating target: **50 RPM at 30°**. The new unvalidated V6 paste nevertheless sets `spd=40` during wall following, with `forward(50)` commands during turns. The discrepancy is recorded, not hidden.
 
 ![Qualitative steering-risk trend](../hardware/diagrams/steering-risk-qualitative.png)

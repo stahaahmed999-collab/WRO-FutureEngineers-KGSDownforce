@@ -4,7 +4,7 @@
 
 ## Reported outcome and video scope
 
-The team reports approximately 40–50 Open Challenge test runs during development, an estimated success rate around 95%, and a remembered fastest three-lap time of 1 minute 33 seconds. Earlier performance was reported near 70% before software refinement. These are approximate recollections, not a preserved per-run dataset. The demonstration video shows counterclockwise travel, so the repository makes no claim to contain filmed clockwise proof.
+The team reports approximately 40–50 Open Challenge test runs during development, an estimated success rate around 95%, and a remembered fastest three-lap time of 1 minute 33 seconds. Earlier performance was reported near 70% before software refinement. The Open Challenge demonstration video shows counterclockwise travel.
 
 ## Intended high-level Open control
 

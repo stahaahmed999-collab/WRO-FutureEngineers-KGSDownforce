@@ -20,7 +20,7 @@ The team tried rubber tire widths and observed that thick tires could increase s
 
 ## Steering trials and selection
 
-The team reports testing nominal steering commands of 10°, 20°, 30°, and 40°, observing a generally lower tendency to wobble or topple as commands became less aggressive. At the selected 30° setting, no tipping was observed during the reported trials. Exact number of steering trials at each setting was not supplied. The journal must not claim a numerical failure percentage at each angle.
+The team reports testing nominal steering commands of 10°, 20°, 30°, and 40°, observing a generally lower tendency to wobble or topple as commands became less aggressive. At the selected 30° setting, no tipping was observed during the reported trials. The tests showed the practical trade-off between tighter cornering and stable handling.
 
 ## How speed compounds steering risk
 

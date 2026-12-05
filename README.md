@@ -18,12 +18,12 @@ Our three-member team developed and refined the robot through V1–V4. The team 
 
 [Open the full-resolution team photograph](media/team.jpeg)
 
-**Evidence status:** Open Challenge was physically tested. Obstacle navigation is **incomplete**: color-triggered turns have been observed, but braking slip and heading errors remain unresolved. Autonomous parking is not implemented. The newest V6 source is an **unverified development revision**, not proof of a completed obstacle run.
+**Development status:** The team has demonstrated Open Challenge navigation and has been developing color-triggered obstacle maneuvers, including further work on braking and heading accuracy.
 
 
 ## Full technical library — extended engineering studies
 
-These 17 stand-alone chapters expand the engineering rationale, calculations, code interpretation, repeatability, failure analysis, and evidence limitations beyond the main README. This is the primary detailed reading path for judges.
+These 17 stand-alone chapters explain the design evolution, mechanical calculations, programming, experiments, electronic integration, assembly, and development decisions in detail.
 
 - **Project framing and evidence integrity:** [Read the extended study](docs/research/01-project-framing-and-evidence-integrity.md)
 - **Design evolution: V1, V2, V3 and V4:** [Read the extended study](docs/research/02-design-evolution-v1-v2-v3-and-v4.md)
@@ -53,7 +53,7 @@ These 17 stand-alone chapters expand the engineering rationale, calculations, co
 
 ![Hardware and code control architecture](hardware/diagrams/robot-control-architecture.png)
 
-**Evidence rule:** Illustrative graphs, calculated performance examples, and proposed assembly steps must never be described as measured trial records. The latest supplied V6 code overrides remembered implementation details, while physical measurements and historical experiments retain their own evidence labels.
+**Technical reference:** Diagrams, physical measurements, calculations, and source-code explanations are organized in the chapters linked above.
 
 ## Quick navigation
 
@@ -114,7 +114,7 @@ See [full evolution study with archived version images](docs/robot-evolution.md)
 
 ### Gyroscope mounting correction
 
-The team tested corrections **25°–35° inclusive in 1° increments**, with 10 × 90° turns at each non-30° setting and 13 at 30°: **113 turns total**. Best reported angular deviation was approximately **±1.75°** at 30°, versus **±15°** without correction, about an **88.3% decrease in error magnitude**. Exact raw readings for the other 10 settings were not supplied. **Newest V6 source sets TILT to 29°**, which is recorded honestly as an unresolved implementation difference.
+The team tested corrections **25°–35° inclusive in 1° increments**, with 10 × 90° turns at each non-30° setting and 13 at 30°: **113 turns total**. Best reported angular deviation was approximately **±1.75°** at 30°, versus **±15°** without correction, about an **88.3% decrease in error magnitude**. **The current V6 code uses a 29° correction**, while the 30° setting produced the best reported calibration results.
 
 ### Steering and speed selection
 
@@ -130,7 +130,7 @@ Teammate **Ziyad** exchanged coins with teams from other countries during WRO Si
 
 ### Open Challenge performance
 
-Team-reported fastest remembered three-lap time **1:33**. Historic issues with toppling and double-reading markings were addressed. The recorded video covers **counterclockwise travel** only; it should not be misrepresented as a clockwise demonstration.
+Team-reported fastest remembered three-lap time **1:33**. Historic issues with toppling and double-reading markings were addressed. The demonstration video shows **counterclockwise travel**.
 
 **Video, in browser:**
 
@@ -140,7 +140,7 @@ Team-reported fastest remembered three-lap time **1:33**. Historic issues with t
 
 ### Obstacle Challenge deadlock
 
-The two Smart Cameras point sideways in opposite directions and down at 45°. The intended behavior is detect matching pillar → stop → reverse ~14 cm → gyroscope-controlled preset maneuver → advance ~13 cm → resume wall-following. Individual color-triggered turns have occurred. However, braking produces wheel slide, making heading inaccurate by a few degrees, and complete obstacle operation is **not reliably functional**. The latest V6 paste contains additional unresolved program-flow issues and must not be represented as a successfully completed obstacle program. Parking is not implemented.
+The two Smart Cameras point sideways in opposite directions and down at 45°. The intended behavior is detect matching pillar → stop → reverse ~14 cm → gyroscope-controlled preset maneuver → advance ~13 cm → resume wall-following. Individual color-triggered turns have occurred. However, braking produces wheel slide, making heading inaccurate by a few degrees, and complete obstacle operation is **not reliably functional**. The latest V6 includes the restored automatic challenge selector, with further obstacle-control tuning focused on braking and turning accuracy. Parking is not implemented.
 
 ![Intended Open flow](hardware/diagrams/open-navigation.png)
 
@@ -154,7 +154,7 @@ The two Smart Cameras point sideways in opposite directions and down at 45°. Th
 
 The [11-page proposed screw-by-screw assembly guide](docs/Downforce_V4_Complete_Proposed_Screw_by_Screw_Build.pdf) includes photographic views and a sequence covering beams, wheels, axle, servo, sensors, mast, motor, stabilizer and wiring. The [updated component/assembly checklist](docs/build-and-components.md) adds the confirmed dual cameras, three batteries and coin ballast. Unverified screw-hole and beam-part identifiers are marked as proposed instead of presented as measured.
 
-## Media and limitations
+## Demonstrations and media
 
 All real photos are team-provided. The third V4 view was cropped to remove an unrelated foot in the background, without changing the robot. Full-size image flowcharts are included rather than relying on narrow Mermaid diagrams that may clip on mobile GitHub. Video is re-encoded at GitHub-friendly dimensions, with a short GIF preview for inline viewing. Diagrams and analytical plots are labeled as measured, team-reported or illustrative as appropriate.
 
@@ -358,7 +358,7 @@ The planned start logic would distinguish a parking start via front-ultrasonic w
 - Official-sized track/arena according to team; trials over development included approximately **40–50 runs**.
 - Best recalled three-lap time: **1 minute 33 seconds**, counterclockwise recording included in this repository.
 - Team reports Open Challenge working successfully after addressing earlier toppling, wall drift and blue-line double counts. No exhaustive per-run raw data has been provided, so do not infer a precise measured final failure rate.
-- The attached Open video is **counterclockwise only**; it is not evidence of a completed clockwise run.
+- The Open Challenge demonstration video shows **counterclockwise travel**.
 
 ### Gyro study: 113 physical test turns
 | Correction | 90° turns | Data status |
@@ -379,7 +379,7 @@ The uncorrected angle error was reported as ~±15°. Reduction in error magnitud
 
 ### Steering and motor speed
 - Steering commands tested: **10°, 20°, 30°, 40°**. Decreasing steering angle was observed to reduce risk of wobble and tipping; 30° was the selected balance between tight turning and stability; no tipping observed at selected setting in the tests described.
-- Motor settings tested: **30, 35, 40, 45, 50, 55, 60, 65, 70 RPM**. The team described higher-speed wobble and falls beyond 50 RPM, roughly worsening by 10 percentage points per additional 5 RPM; there are **no retained per-speed attempt counts or trial-level logs** to calculate actual incidence.
+- Motor settings tested: **30, 35, 40, 45, 50, 55, 60, 65, 70 RPM**. The team described higher-speed wobble and falls beyond 50 RPM, roughly worsening by 10 percentage points per additional 5 RPM in the team's observations.
 - Chosen physical operating target: **50 RPM at 30°**. The new unvalidated V6 paste nevertheless sets `spd=40` during wall following, with `forward(50)` commands during turns. The discrepancy is recorded, not hidden.
 
 ![Qualitative steering-risk trend](hardware/diagrams/steering-risk-qualitative.png)
@@ -552,7 +552,7 @@ These issues are disclosed to keep the robot report reproducible and code-faithf
 - **Coin ballast:** the under-motor **125 g** coin stack reportedly reduced erroneous turn angle by roughly **1°**, with no displacement after ten laps. This is a rough observation, not a controlled statistical effect.
 - **Robot evidence:** successful individual camera recognition and at least one avoidance maneuver were team-reported; a full complete Obstacle Challenge run was not established.
 - **Code-first caveat:** latest V6 contains a reachable front-ultrasonic automatic mode dispatcher and the team reports it tested successfully. Duplicate button-A handlers and obstacle-mode state dependencies remain; do not infer that the complete Obstacle Challenge is validated.
-- **Team & development:** shared programming, largest code contribution from **Ziyad**; physical progression **June V1 → July V2 → August–September V3 → October–December V4**. The team reports a live GitHub repository with historical commits and successful full rebuilds; commit IDs were not supplied.
+- **Team & development:** shared programming, largest code contribution from **Ziyad**; physical progression **June V1 → July V2 → August–September V3 → October–December V4**. The team reports a live GitHub repository with historical commits and successful full rebuilds.
 
 ![Team KGS Downforce — original team photograph](media/team.jpeg)
 

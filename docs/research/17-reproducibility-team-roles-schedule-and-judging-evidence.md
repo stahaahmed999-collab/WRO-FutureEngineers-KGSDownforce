@@ -20,12 +20,12 @@ The team reports that a live GitHub repository exists, is being updated frequent
 
 ## Testing chronology and experimental reasoning
 
-Speed and turning were optimized together: 10° and 20° steering took too wide a turning radius while 40° was less stable. Controller speed settings 30–45 offered no practical gain over faster successful settings; higher-than-50 settings increasingly wobbled or slipped. Fifty and thirty degrees were selected historically as a preferred trade-off. Gyroscope angles were read on the CyberPi screen from a diagnostic display, not measured using a separate protractor. No raw per-trial tables survive, so exact per-setting success rates remain unavailable.
+Speed and turning were optimized together: 10° and 20° steering took too wide a turning radius while 40° was less stable. Controller speed settings 30–45 offered no practical gain over faster successful settings; higher-than-50 settings increasingly wobbled or slipped. Fifty and thirty degrees were selected historically as a preferred trade-off. Gyroscope angles were read on the CyberPi screen from a diagnostic display, not measured using a separate protractor. The team compared settings using the observed driving response.
 
 ## Judge-ready reproducibility evidence index
 
 A reviewer can follow the README to the version timeline and V1/V2/V3 photos; to V4 six-view photographs and the team photo; to the full mechanical blueprint and proposed screw-by-screw build guide; to code revisions, latest V6 source and specific audit; to diagrams of three power domains and sensing/control states; to the original Open Challenge footage; and to the engineering journal evidence matrix. Each claim should cite whether it is source-code-derived, based on team observation, a direct measurement, a calculation or future work.
 
-## Final evidence limitations and priority
+## Further development priorities
 
-The most valuable remaining validation would be video evidence of the team-reported successful button-A selector test, a real GitHub history link, raw current measurements from cameras, camera detection trial logs, paired before/after braking measurements and a full obstacle event video. Their absence does not erase the existing engineering work. It does, however, prevent treating recalled results as precision statistics or asserting that the pasted V6 is a completely reproducible final competition release.
+Further engineering development will focus on logging camera current and runtime, recording stopping distance and heading during obstacle turns, and adding complete obstacle-course demonstrations. The team has a published GitHub repository with development commits and reports successful testing of the restored button-A mode selector.

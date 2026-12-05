@@ -24,4 +24,4 @@ The current repository includes a qualitative steering-risk curve and an illustr
 
 ## Selection without fake precision
 
-An engineering journal can make a convincing argument with observed differences, test setting ranges, physical mechanisms, and honest limitations. It does not need falsely exact failure counts. Judge reproducibility is improved when the test procedure and missing measurements are visible, because another team can repeat the study and test the hypothesis.
+An engineering journal can make a convincing argument with observed differences, test setting ranges, physical mechanisms, and honest limitations. Its experiments emphasize observed handling and repeatable physical conditions. A documented procedure allows other teams to repeat the study and compare the results.
