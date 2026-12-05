@@ -1,141 +1,48 @@
-# 3. Mobility and Mechanical Design — Final V4
+# V4 Mechanical engineering and repeatable assembly
+[← README](../README.md)
 
-[← Main README](../README.md)
+## Measured final configuration
 
-## 3.1 Design approach
-
-After Nationals, we moved from the YFROBOT chassis to custom Makeblock construction because the original robot had difficulty navigating obstacles within the available clearance. V4 was built around the wheel assemblies, then extended upwards with structural beams, brackets, and the controller mounting system. Modularity made the design adjustable and repairable without custom-machined components.
-
-![V4 robot](../media/robot_v4/view_01.jpg)
-
-## 3.2 Dimensions and mechanical parameters
-
-| Parameter | V4 |
-|---|---:|
-| Overall length | Approximately 25 cm |
-| Width | Approximately 20 cm |
-| Total height including elevated camera | Approximately 22.5 cm |
-| Total mass including spoiler | 1.10 kg |
-| Rear wheel diameter | 4 in = 10.16 cm |
-| Rear wheel width | 1 in = 2.54 cm |
-| Wheelbase | Approximately 8–9 in; midpoint 21.6 cm |
-| Front wheel track | Approximately 8.5 cm |
-| Rear wheel track | Approximately 12 cm |
-| Servo / front wheel reported angular range | About ±90° |
-
-## 3.3 Rear-wheel propulsion
-
-The **Makeblock 180 Optical Encoder Motor** is connected directly at its output to the common rear axle. Both rear wheels are driven by the same motor and remain aligned with the car body during steering. The motor has an internal reduction mechanism, although the external connection to the shared axle does not use an additional gearing stage.
-
-This approach requires only one drive actuator and simplifies propulsion control. A shared axle without a differential can create wheel scrub during tight turns because inside and outside wheels travel different distances.
-
-![Rear-drive arrangement](../media/robot_v4/view_03.jpg)
-
-### Wheel-rotation and theoretical vehicle speed
-
-With a 4-inch wheel diameter:
-
-\[
-D=4\times2.54=10.16\,\mathrm{cm}=0.1016\,\mathrm{m}
-\]
-\[
-C=\pi D=\pi\times0.1016\approx0.3192\,\mathrm{m}
-\]
-
-Using the published *motor output-shaft* no-load speed of 350 rpm and rated-load speed of 178 rpm, with wheel speed assumed equal to output-shaft speed:
-
-\[
-v=C\frac{N}{60}\times3.6
-\]
-
-| Condition | Theoretical speed |
-|---|---:|
-| At 178 rpm rated-load motor output | 3.41 km/h |
-| At 350 rpm no-load motor output | 6.70 km/h |
-
-These are idealized wheel-speed calculations, not measured run speeds. Drive loading and rolling slip affect achieved speed.
-
-## 3.4 Front-wheel steering: three-linkage system
-
-V4 uses a **single MS-1.5A servo**, mounted near the longitudinal centreline, behind the front wheels and underneath the controller. The servo actuates a **central metal linkage**, which travels left and right and connects to **two side linkages**, each attached to one front wheel. The front wheels pivot in the commanded direction; the rear axle does not steer.
-
-![Steering and chassis structure](../media/robot_v4/view_02.jpg)
-
-**Why this arrangement?** One actuator coordinates both steering wheels, the linkage remains compact inside the custom chassis, and replaceable metal pieces and screw/nut fasteners permit alignment changes without rebuilding the entire vehicle. Fasteners were tightened securely using a drill. The mechanism stayed stable in the team's reported tests.
-
-The V3 steering range was reported as 30° left and 40° right; the V4 system was reported to reach approximately 90° on either side. **Steering angle is not turning radius.** At extreme steering angles, a simple rolling bicycle-model calculation is inadequate for this actual car, especially with a solid rear axle. Consequently we do not claim a numerical minimum turning radius from 90° alone.
-
-## 3.5 Rear stabilizer (team term: 'spoiler')
-
-When V4 executed full-steering turns above roughly 2 km/h, it could tip sideways. The team added a rigid, side-to-side rear metal assembly composed of multiple Makeblock beams joined by screw-and-nut fasteners. The structure extends behind the rear wheels and is supported low while remaining above the competition walls.
-
-| Stabilizer attribute | Description |
+| Item | Final value / observation |
 |---|---|
-| Span, left to right | 20 cm |
-| Front-to-back depth | 2.5 cm |
-| Height of assembly | 2.5 cm |
-| Lowest part above mat | Approximately 11 cm |
-| Upper part above mat | Approximately 13.5 cm |
-| Mass | Approximately 200 g |
-| Attachment | Rigid Makeblock beam-and-screw assembly behind rear axle |
+| Length including forward ultrasonic and rear stabilizer | 25.5 cm |
+| Width without / with stabilizer | 12 cm / 20.1 cm |
+| Height (two-camera robot, confirmed) | 27 cm |
+| Mass (final, user-reported) | **1,400 g**, inclusive of cameras, batteries, stabilizer and coin ballast |
+| Wheelbase | 12.2 cm |
+| Front tires: diameter × width | 6.3 cm × 1.75 cm |
+| Rear tires: diameter × width | 6.7 cm × 2 cm |
+| Front outside tire span / rear outside span | 6.9 cm / 12.15 cm |
+| Front steering | Rigid joined two-wheel assembly driven directly by Makeblock MS-1.5A servo |
+| Tested cornering command | ±30° relative to 90° neutral servo position |
+| Approximate usable mechanical steering travel | ±40°, with physical interference near ±50° |
+| Servo shaft to front axle | 4.6 cm |
+| Rear drivetrain | One Makeblock 180 Optical Encoder Motor, common 13 cm axle |
+| External gearing | 66-tooth motor gear contacting 30-tooth axle gear, left side |
+| Rear stabilizer | 20.1 cm wide, around 200 g, bottom ~12 cm above floor |
+| Controller | 10.3 × 8.2 cm, bottom 8.8 cm above floor, physically ~30° tilted |
+| Quad RGB | 7.8 × 2.1 cm, 7.2 cm behind front axle, approx. 1 mm clearance |
+| Front ultrasonic | 6.7 cm high, 4.2 cm ahead of front axle |
+| Side ultrasonics | 7 cm high, approx. 1 cm behind front axle |
+| Cameras | Two Makeblock Smart Cameras, opposing left/right, equal height, each tilted 45° down |
+| New rear ballast | ~125 g international coin stack, tight in U-joint screwed below rear motor |
 
-![Rear stabilizer visible in the assembly](../media/robot_v4/view_04.jpg)
+**Note on mass history:** 1,100 g referred to an earlier V4 state before the final camera/power/ballast changes. Do not represent that figure as current final mass. 1,400 g is the latest reported measurement.
 
-**Why here?** The team had to balance the position of added rear mass against clearance around the inner and outer walls. Screw-fastened beams allow a rigid, consistent structure; moving ballast would make balance less predictable. The mounting height was chosen to clear the walls during level operation, and the span extends laterally behind the rear wheels.
+## Construction
 
-### Clearance calculation
+[Download the proposed screw-by-screw photo build manual](Downforce_V4_Complete_Proposed_Screw_by_Screw_Build.pdf). The proposed M4 screw/hole placements are a reproduction plan, not a verified hidden-fastener survey.
 
-With a 10 cm nominal wall height and the stabilizer's lowest point 11 cm above the mat:
+The metal structural elements are Makeblock components, including thick long irregularly shaped beams, L/V-brackets, M4 screws, nuts and locking nuts where needed. Exact beam model numbers and screw counts were not established. The front wheels turn as **one rigid assembly mounted directly to the servo**, not Ackermann geometry.
 
-\[
-C_{static}=11-10=\boxed{1\,\mathrm{cm}=10\,\mathrm{mm}}
-\]
+The rear common axle is retained by mechanical stoppers. The large motor gear meshes with the smaller axle/wheel-side gear. At the rear, two overlapping V-shaped brackets have two connecting screws, with the lower part tied into the top motor-mount region; this arrangement secures the rear stabilizer. Verify exact hole positions against the supplied photographs.
 
-This is the **level-vehicle vertical gap**. Sideways leaning can reduce effective clearance during a turn.
+The 125 g coin stack was snug-fit into a U-joint under the motor; the U-joint is screwed to the frame. The team observed **no coin movement after ten laps**. The coins were exchanged by teammate Ziyad with WRO participants from other countries at the previous year's Singapore event. No separate controlled stability improvement is claimed for the coins.
 
-### Mass fraction and trade-off
+## Wheel and gearing calculations
+- Gear speed multiplier: 66 / 30 = **2.2 : 1** (external gear stage).
+- Rear tire circumference: π × 6.7 cm ≈ **21.05 cm**.
+- At a *hypothetical* motor output of 178 RPM, the external drive axle would rotate at 178 × 2.2 ≈ **392 RPM** and ideal ground speed would be 392 × 0.2105 × 60 / 1000 ≈ **4.95 km/h** (ignores losses and slippage; **not an actual measured speed**).
+- Lateral acceleration for turning is proportional to squared driving speed: a=v²/r. This explains sensitivity to driving speed, but exact turn radius and traction coefficient are not measured.
 
-\[
-\frac{m_{spoiler}}{m_{robot}}\times100
-=\frac{0.20}{1.10}\times100=\boxed{18.2\%}
-\]
-
-The assembly accounts for around 18% of total mass. Rear placement changes front/rear load distribution. A lower centre of mass generally improves lateral stability, while the overall effect depends on the complete mass distribution. The observed improvement is discussed in terms of weight placement rather than aerodynamic downforce.
-
-### Reported cornering improvement
-
-The team observed sideways tipping during full-steering turning above approximately **2 km/h** before the modification and reported stable turning at approximately **4 km/h** afterward.
-
-\[
-\%\Delta v=\frac{4-2}{2}\times100=\boxed{100\%}
-\]
-
-At the *same turn radius*, lateral acceleration obeys \(a=v^2/R\). Doubling speed gives a theoretical factor of four in lateral acceleration demand. This relationship explains why increases in speed place much greater demands on cornering stability.
-
-## 3.6 Mass comparison and compliance
-
-| Mass analysis | Result |
-|---|---:|
-| V3 mass | 0.91 kg |
-| V4 mass including rear stabilizer | 1.10 kg |
-| Difference | 0.19 kg = 190 g |
-| Relative increase | (0.19 / 0.91) × 100 = **20.9%** |
-| Remaining allowance against 1.50 kg maximum | **0.40 kg** |
-
-The 190 g difference reflects the *whole-robot mass change*, not a direct before/after measurement of the spoiler alone.
-
-## 3.7 Mechanical construction overview
-
-The following is a **reconstruction-oriented sequence** for the final arrangement, consistent with the team's bottom-up build method.
-
-1. Establish the rear axle and single motor connection, checking free wheel rotation.
-2. Assemble the front-wheel pivots, centrally mounted servo and three connected steering linkages.
-3. Join the wheel assemblies with Makeblock beams, brackets and plates to establish wheelbase.
-4. Mount the angled central controller assembly above the steering linkage and route cables clear of moving joints.
-5. Mount left/front/right ultrasonic modules and the elevated forward Smart Camera.
-6. Attach the rear metal stabilizer behind the axle with screw-and-nut fasteners and maintain wall clearance.
-7. Inspect wheel alignment, steering motion, fasteners, cables and ground clearances.
-
-![V4 construction](../media/robot_v4/view_06.jpg)
-
-[See structural part quantities and assembly resources →](build-and-components.md)
+![Annotated blueprint](../hardware/diagrams/downforce-v4-annotated-blueprint.png)

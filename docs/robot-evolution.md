@@ -1,3 +1,5 @@
+> **Final revision correction (December 2026):** The current V4 robot is 1,400 g, 27 cm tall with two opposing cameras, and three battery sources. Earlier interim values in historical comparisons describe earlier build states, not the final robot.
+
 # 2. Robot Evolution — From V1 to V4
 
 [← Main README](../README.md)
@@ -10,33 +12,31 @@ Physical versions V1–V3 used a YFROBOT car-type steering chassis. These experi
 
 The initial vehicle combined a rear-driven axle, servo-based Ackermann steering, mBot2 processing and wall-distance sensing. The main objective was to achieve basic autonomous navigation and understand how the steering system responded to ultrasonic measurements.
 
-![V1 top](../media/robot_v1/top.jpeg)
+<p align="center"><img src="../media/robot_v1/top.jpeg" alt="V1 top" width="320"></p>
 
 *Early mechanical arrangement on the prebuilt chassis.*
 
-![V1 underside](../media/robot_v1/bottom.jpeg)
 
 *Early drivetrain and underside arrangement.*
 
-## V2 — Earlier turn detection through sensor placement
+## V2 — Foam bumper removal and AI camera relocation
 
-The robot began turning too late as it approached the walls and corners. We experimented with angling the side ultrasonic sensors forward, to observe approaching geometry earlier. While conceptually this could provide earlier warning, the angled readings were frequently anomalous for our navigation method.
+The changes from V1 to V2 were limited to removing the foam front bumper and changing the AI camera position. Removing the foam improved front clearance, while repositioning the camera changed its field of view. The ultrasonic sensor positions and mounting angles were not the main V1-to-V2 modifications.
 
-![V2 sensor layout](../media/robot_v2/top.jpeg)
+<p align="center"><img src="../media/robot_v2/top.jpeg" alt="V2 sensor layout" width="320"></p>
 
-*V2: experimental forward-angled side sensing.*
+*V2: foam bumper removed and AI camera repositioned.*
 
 ## V3 — Nationals robot
 
-In V3 we repositioned the side ultrasonic sensors toward the front, perpendicular to the front-facing ultrasonic sensor. The three-direction arrangement was more consistent with the controller's left, front and right range interpretation. V3 retained the prebuilt chassis and was used at Nationals.
+In V3, the principal sensor-layout modification was moving the ultrasonic sensors forward and experimenting with their mounting angles to improve detection before turns. These sensor-position and angle experiments belong to V3, not V2. V3 retained the prebuilt chassis and was used at Nationals.
 
-![V3 top view](../media/robot_v3/top.jpeg)
+<p align="center"><img src="../media/robot_v3/top.jpeg" alt="V3 top view" width="320"></p>
 
-![V3 front](../media/robot_v3/front.jpeg)
 
 One practical drivetrain problem was separation between a motor gear and an axle gear on the older chassis. Rubber bands were used as a retention workaround to keep them engaged.
 
-![Rubber-band gear workaround](../media/rubberband.jpeg)
+<p align="center"><img src="../media/rubberband.jpeg" alt="Rubber-band gear workaround" width="320"></p>
 
 **Our key Nationals lesson:** The YFROBOT platform was too bulky and its turning behavior limited clearance around traffic-sign pillars. The previous AI camera was also reported to update too slowly for obstacle response. These problems were better addressed by mechanical redesign and camera replacement than by tuning steering code alone.
 
@@ -44,7 +44,7 @@ One practical drivetrain problem was separation between a motor gear and an axle
 
 V4 replaced the prebuilt platform with an adjustable Makeblock beam, bracket and plate construction. This changed the front-wheel steering geometry and gave us more freedom to place the servo, rear drive, controller and sensors. The controller remained close to the center, the Smart Camera was mounted high at the front, and a rigid rear stabilizer was added following sideways tipping at speed.
 
-<table><tr><td width="50%"><img src="../media/robot_v4/view_01.jpg" width="100%"><br><em>V4 final robot</em></td><td width="50%"><img src="../media/robot_v4/view_06.jpg" width="100%"><br><em>Second view of V4</em></td></tr></table>
+<table><tr><td width="50%"><img src="../media/robot_v4/view_01.jpg" width="320"><br><em>V4 final robot</em></td><td width="50%"><img src="../media/robot_v4/view_06.jpg" width="320"><br><em>Second view of V4</em></td></tr></table>
 
 ### Key differences
 

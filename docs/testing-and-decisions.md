@@ -1,46 +1,57 @@
-# 8. Testing, Problems, and Engineering Decisions
+# Testing, failure analysis and engineering choices
+[← README](../README.md)
 
-[← Main README](../README.md)
+## Open Challenge: actual reported results
+- Official-sized track/arena according to team; trials over development included approximately **40–50 runs**.
+- Best recalled three-lap time: **1 minute 33 seconds**, counterclockwise recording included in this repository.
+- Team reports Open Challenge working successfully after addressing earlier toppling, wall drift and blue-line double counts. No exhaustive per-run raw data has been provided, so do not infer a precise measured final failure rate.
+- The attached Open video is **counterclockwise only**; it is not evidence of a completed clockwise run.
 
-This record links observable problems with the redesign or code changes that followed. It combines the original repository's development notes with the team's later account of V4.
+## Gyro study: 113 physical test turns
+| Correction | 90° turns | Data status |
+|---:|---:|---|
+| 25° | 10 | No numeric error table retained |
+| 26° | 10 | No numeric error table retained |
+| 27° | 10 | No numeric error table retained |
+| 28° | 10 | No numeric error table retained |
+| 29° | 10 | Reported better than distant angles, exact deviation unrecorded |
+| **30°** | **13** | **Best, approximate ±1.75° turn error** |
+| 31° | 10 | Reported better than distant angles, exact deviation unrecorded |
+| 32° | 10 | No numeric error table retained |
+| 33° | 10 | No numeric error table retained |
+| 34° | 10 | No numeric error table retained |
+| 35° | 10 | No numeric error table retained |
 
-| Problem | Design decision | Engineering logic / result |
-|---|---|---|
-| Gear separation between drive motor and axle gears on YFROBOT platform | Rubber-band retention workaround | Improved physical gear engagement during early iterations |
-| Underpowered/overheating steering servo on earlier configuration | Separate 6 V AA supply and common electrical ground | Isolated servo load from the lower-voltage controller supply on early chassis |
-| Sudden maximum-speed starts and stops causing skidding | Acceleration/deceleration in mBlock trials | Controlled transitions reduced a source of yaw error |
-| Steering overcorrected and produced jerky movements | Cubed nonlinear sigmoid response | Reduced aggressive correction for small input errors |
-| Corners detected too late | Tilted side ultrasonic sensors toward the front in V2 | Earlier view of some geometry, but frequent anomalous readings |
-| Anomalous angled ultrasonic readings | Perpendicular three-direction layout from V3 onward | Better-aligned readings for left/front/right wall sensing |
-| V3 bulky chassis and wide turning path | Custom Makeblock platform with different steering linkage for V4 | More flexibility in steering geometry and component placement |
-| Old camera updated too slowly for obstacles | Makeblock Smart Camera raised to front of V4 | Aim: earlier and more responsive pillar recognition |
-| V4 tipped sideways in full-steering turns above roughly 2 km/h | Rigid ~200 g rear metal stabilizer positioned behind axle | Team reports stable turns at about 4 km/h afterward |
-| Older steering values fluctuated | Gaussian-weighted history in archived Python V4/V5 | Smoother commanded steering sequence |
+The uncorrected angle error was reported as ~±15°. Reduction in error magnitude = (15 − 1.75)/15 = **88.3%**. These are approximate team observations, not statistical confidence intervals. Latest code currently uses **29°**, requiring reconciliation with the best-setting study.
 
-![Original motor retention workaround](../media/rubberband.jpeg)
+## Steering and motor speed
+- Steering commands tested: **10°, 20°, 30°, 40°**. Decreasing steering angle was observed to reduce risk of wobble and tipping; 30° was the selected balance between tight turning and stability; no tipping observed at selected setting in the tests described.
+- Motor settings tested: **30, 35, 40, 45, 50, 55, 60, 65, 70 RPM**. The team described higher-speed wobble and falls beyond 50 RPM, roughly worsening by 10 percentage points per additional 5 RPM; there are **no retained per-speed attempt counts or trial-level logs** to calculate actual incidence.
+- Chosen physical operating target: **50 RPM at 30°**. The new unvalidated V6 paste nevertheless sets `spd=40` during wall following, with `forward(50)` commands during turns. The discrepancy is recorded, not hidden.
 
-## Quantified comparisons
+![Qualitative steering-risk trend](../hardware/diagrams/steering-risk-qualitative.png)
 
-### Mass
+![Illustrative speed model](../hardware/diagrams/speed-stability-illustrative.png)
 
-\[
-\frac{1.10-0.91}{0.91}\times100=\boxed{20.9\%\ increase}
-\]
+*Figures are explanatory illustrations of reported qualitative/approximate trends, **not measured success-rate charts**. No fabricated run counts or instrument readings are claimed.*
 
-### Turning stability
+## Other mechanical tests and iterations
+- Front tire thicknesses were tried by trial and error; too-thick rubber increased traction and created jerky turning.
+- Rear metal stabilizer (~200 g) was added after observed toppling in sharp turns, with an approximate improvement from unstable above ~2 km/h to reported stable maneuvering around ~4 km/h. These speed figures are approximate team reports, not controlled instrumented measurements.
+- Coin-stack ballast (~125 g) was fitted into a screwed-in U-joint immediately under the motor. **After ten laps, the team observed no displacement** of the coins. Its independent stability contribution has not been isolated experimentally.
+- The major V3 → V4 breakthrough cited by the team is **front steering capability**, not simply a new camera or controller.
 
-Before the rear stabilizer, the robot tipped sideways during full-steering turns above approximately 2 km/h. Afterward, it handled the maneuver at approximately 4 km/h: a **100% increase in the observed stable-turning speed**.
+## Obstacle Challenge: partial success / current deadlock
+- **Reported individual success:** When camera logic detects red/green objects, the robot initiates a turn.
+- **Reported failure:** Braking does not provide enough traction and the robot slides; this makes yaw/gyro-based completion of a precisely specified turn inaccurate by a few degrees.
+- **Current blockers:** turning accuracy, braking slip, and mBot/CyberPi software/hardware integration limitations.
+- **Intended next step:** characterize braking distance and yaw drift on the real arena, test 14 cm reverse / preset turn / 13 cm forward without obstacles, then combine with color identification.
+- **No complete, reliably successful three-lap obstacle run has been established.** Autonomous parking is incomplete.
 
-### Power
+## Historical improvements
+- Earlier YFROBOT gear-mesh separation was managed with a rubber-band temporary retention workaround.
+- V1 → V2 changes were removal of the foam front bumper and repositioning the AI camera. Moving the ultrasonic sensors forward and experimenting with their mounting angles occurred in V3.
+- National V3 steering limitations drove the custom Makeblock V4 frame and directly mounted rigid two-wheel servo steering.
 
-Single V4 lithium power source: 3.7 V × 2.5 Ah = **9.25 Wh** nominal battery energy. [Detailed scenarios](electrical-and-power.md).
-
-## Performance media
-
-[Open Challenge recording](../media/OPEN_CHALLENGE.mp4)
-
-Performance is documented through the Open Challenge video and the engineering observations recorded throughout this repository. Key evaluation measures include course direction, blue-line crossings, collisions, completion time and steering response.
-
-## Engineering evaluation criteria
-
-We evaluated the vehicle around cornering stability, wall clearance, sensing responsiveness, steering behavior and repeatability across track sections. These criteria connect the mechanical modifications to the robot’s navigation performance.
+## Evidence boundaries
+Team statements and photographs are firsthand descriptions. Calculations are explicitly labeled theoretical. Interpolated trend figures are illustrative. No nonexistent lab notebook, per-run statistics, or completed obstacle tests are asserted.

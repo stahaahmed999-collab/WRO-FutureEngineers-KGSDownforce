@@ -1,31 +1,14 @@
-# 6. Challenge Strategies
-
-[← Main README](../README.md)
+# Challenge navigation: implemented and planned
+[← README](../README.md)
 
 ## Open Challenge
+Intended software sequence: detect open direction from side ultrasonic sensors; turn with gyroscope feedback on front-wall approach; wall-follow with five-band steering; count floor lines through Quad RGB; stop after 12 markings and finish maneuver. The team has reported successful real Open Challenge operation, with a best remembered time of **1:33**, and supplied an anticlockwise video. The newest V6 development paste still contains software issues; see [code notes](../code/README.md).
 
-The vehicle follows track boundaries using three ultrasonic sensors. In the team's documented approach, the left and right readings provide steering corrections while the front reading provides information about the approaching end wall. The Quad RGB sensor near the rear counts floor-blue-line crossings for lap progress.
+![Open navigation](../hardware/diagrams/open-navigation.png)
 
-![Open Challenge robot video](../media/robot_v4/view_01.jpg)
+## Obstacle Challenge — unfinished integration
+Two opposing Smart Cameras point left/right and downward 45°, camera 1 and camera 2 intended for opposite travel directions. A color recognition trigger is intended to stop the robot, reverse ~14 cm, initiate a preset multi-turn gyroscope sequence, move ~13 cm, and resume wall-following at a closer target (~17.5–19.5 cm). The team reports color-triggered turning occurs, but wheel slide during braking produces heading errors and prevents reliable completion. **Obstacle challenge remains a development deadlock, not a completed run.**
 
-**Performance video:** [Open Challenge run](../media/OPEN_CHALLENGE.mp4).
+![Obstacle sequence](../hardware/diagrams/obstacle-navigation.png)
 
-For lap tracking, the downward-facing sensor records four blue-marking crossings per lap. Three laps correspond to **12 crossings**. The planned finish sequence adds approximately 3–4 seconds of movement after the twelfth crossing. Programming details are covered in the software README.
-
-## Obstacle Challenge
-
-The Smart Camera is used to recognize red and green traffic-sign pillars, while the range sensors maintain awareness of the wall geometry. The earlier Python `WRO26v5.py` includes a camera correction calculated from object horizontal position and height, applied with different sign depending on detected color.
-
-**Design rationale:** Wall-following alone is insufficient when colored obstacles appear in the driving corridor. A camera detects the pillar category; ultrasonic readings continue to inform the track-relative steering demand.
-
-![Elevated front-mounted camera](../media/robot_v4/view_04.jpg)
-
-## Parking
-
-Parking is a distinct challenge requirement. The archived programs in this repository focus on navigation, line counting and obstacle handling; no parking sequence is included in the published source files.
-
-## Demonstration and interpretation
-
-Our [Open Challenge video](../media/OPEN_CHALLENGE.mp4) shows the robot navigating the course. The testing chapter explains the mechanical and control decisions that shaped this development.
-
-[Software algorithms, including historical open/obstacle functions →](../code/README.md)
+The planned start logic would distinguish a parking start via front-ultrasonic wall readings and choose obstacle mode automatically. **That classifier is not implemented in the latest pasted V6 code.** Autonomous parking is also not implemented.

@@ -1,55 +1,38 @@
-# 9. Components and Mechanical Reconstruction
+# Reproducing Downforce V4
+[← README](../README.md)
 
-[← Main README](../README.md)
+Use the [photo-backed proposed assembly guide](Downforce_V4_Complete_Proposed_Screw_by_Screw_Build.pdf) together with the final [dimensions](mechanical-design.md) and [electrical block diagram](electrical-and-power.md).
 
-## Structural bill of materials
+## Hardware inventory
+| Component | Quantity | Comment |
+|---|---:|---|
+| Makeblock metal structural beams, V/L brackets and mast | Assorted | Beam part identifiers and exact lengths not recorded |
+| M4 screws, nuts, lock nuts and metal stoppers | Assorted | Main fastening system; exact quantities not counted |
+| MS-1.5A servo | 1 | Directly rotates rigid front wheel pair |
+| Makeblock 180 Optical Encoder Motor | 1 | Rear drive |
+| Shared axle, ~13 cm | 1 | Retained by stoppers |
+| Gear wheels | 2 | 66T motor gear and 30T axle gear |
+| Front rubber tires | 2 | 6.3 × 1.75 cm |
+| Rear rubber tires | 2 | 6.7 × 2 cm |
+| mBot2 controller and 3.7V 2500mAh main battery | 1 | Controller tilted 30° |
+| Ultrasonic 2 sensors | 3 | Ports 1,2,3 |
+| Quad RGB sensor | 1 | Near ground |
+| Smart Cameras | **2** | Opposing left/right, both 45° down |
+| Smart Camera rechargeable modules 3.7V 950mAh | **2** | Independent power |
+| Rear metal stabilizer | 1 | ~200 g |
+| Coin stack | 1 | ~125 g in screwed-in U-joint, beneath motor |
 
-The following structural components make up the custom Makeblock V4 chassis.
+## Sequence from separate parts
+1. Assemble the narrow Makeblock frame with M4 fasteners and fit the wheel-support stations at a **12.2 cm wheelbase**.
+2. Build the **common rigid front-wheel assembly**, connecting it directly to the servo rotating output. Centre servo at 90° and test collision-free ±30° motion.
+3. Install the rear 13 cm axle and stoppers. Mount both rear rubber wheels; engage the 66T motor gear with the 30T axle gear, ensuring free rotation and proper mesh.
+4. Fit left/right ultrasonic sensors near the front axle, forward ultrasonic ahead of the front axle, and the low Quad RGB sensor. Maintain the measured sensor heights.
+5. Mount CyberPi/mBot2 on its physically **30°-tilted** support, centered left-to-right, with suitable cable clearance.
+6. Build the rear stabilizer support with **two overlapping V brackets joined at two screw positions**, attached to the top of the motor region. Fit stabilizer at approx. 12 cm floor clearance.
+7. Screw the U-joint below the rear motor; press-fit the **125 g coin stack**, check that it cannot interfere with axle/wheels or separate in corners.
+8. Build the sensor mast from Makeblock components; mount **two cameras at identical height and 45° downward tilt**, pointing in **exactly opposite directions**.
+9. Wire the controller and sensors; connect each camera to **its separate 950mAh battery module**. Organize wires away from moving parts.
+10. Compare finished size **25.5 × 20.1 × 27 cm** (maximum width includes stabilizer) and final measured mass **1.4 kg**.
+11. Conduct servo-centering, gear-mesh and braking tests with the robot restrained or on a low-risk practice surface before full arena operation.
 
-| Makeblock structural piece | Quantity |
-|---|---:|
-| 3 × 3 L-Bracket | 6 |
-| Bracket U1 | 4 |
-| V-Bracket | 3 |
-| 3 × 8 L-Bracket | 1 |
-| 7 × 9 Plate | 1 |
-| 3 × 9 Plate | 3 |
-| 1 × 17 Beam | 2 |
-| 3 × 22 Beam | 1 |
-| 3 × 8 Beam | 1 |
-| 3 × 14 Beam | 1 |
-| 3 × 4 Beam | 2 |
-| **Total structural pieces** | **25** |
-
-## Functional components
-
-- 1 mBot2 Shield/CyberPi controller with integrated rechargeable lithium battery
-- 1 Makeblock 180 Optical Encoder Motor
-- 1 MS-1.5A steering servo
-- 4 wheels, shared rear axle and front pivot assemblies
-- 3 Makeblock Ultrasonic Sensor 2 modules
-- 1 Makeblock Smart Camera and elevated support
-- 1 Makeblock Quad RGB Sensor and rear mounting
-- Fasteners, connectors and wiring as shown in the team's physical assembly photographs
-
-## Reconstruction procedure
-
-The assembly guide follows the bottom-up construction approach used for V4.
-
-1. Build the rear-wheel-and-axle subassembly and connect its axle to the encoder motor output.
-2. Establish front wheel pivots and steering alignment, with the central servo placed behind and between the front wheels.
-3. Connect the servo-driven main linkage to the two wheel linkages. Confirm free, synchronized left/right pivot movement.
-4. Connect front and rear assemblies using the structural beams, plates and brackets, then mount the controller above the central steering hardware.
-5. Install the ultrasonic sensors in front/left/right orientation, the elevated front camera, and rear downward-facing Quad RGB sensor.
-6. Join the rear stabilizer beams and mount the rigid assembly behind the axle, keeping the lowest point approximately 11 cm from the mat.
-7. Tighten and inspect fasteners, route wiring away from joints, and check wheel movement throughout the software steering range.
-
-![V4 robot photographed](../media/robot_v4/view_06.jpg)
-
-## Key mechanical trade-offs
-
-**Modular versus prebuilt chassis:** The earlier YFROBOT platform provided a convenient base, but constrained geometry and component layout. Makeblock beams enabled a custom arrangement at the cost of more assembly and fastening work.
-
-**Single rear motor versus independently driven wheels:** One shared axle simplified motor control, while inner/outer wheel speed difference during turns can cause friction.
-
-**Low rear stabilizer versus wall clearance:** Added rigid mass helped observed sideways stability, but extending the structure sideways and rearward required mounting above the wall height.
+Exact hidden fastener hole positions and undisclosed beam models are **proposed** in the PDF, not measured component-by-component. Do not treat them as a verified factory assembly drawing.
