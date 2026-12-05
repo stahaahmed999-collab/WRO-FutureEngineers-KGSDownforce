@@ -36,3 +36,12 @@ Use the [photo-backed proposed assembly guide](Downforce_V4_Complete_Proposed_Sc
 11. Conduct servo-centering, gear-mesh and braking tests with the robot restrained or on a low-risk practice surface before full arena operation.
 
 Exact hidden fastener hole positions and undisclosed beam models are **proposed** in the PDF, not measured component-by-component. Do not treat them as a verified factory assembly drawing.
+
+
+## Extended technical explanation and sources
+
+- [Assembly Sequence And Reproduction Verification](research/13-assembly-sequence-and-reproduction-verification.md)
+- [Dimensional Model And Mechanical Packaging](research/03-dimensional-model-and-mechanical-packaging.md)
+- [Power Architecture And Electrical Integration](research/07-power-architecture-and-electrical-integration.md)
+
+See also the [Evidence matrix](EVIDENCE_MATRIX.md). The detailed studies are expanded from the original chapter without changing the team-provided measurements.

@@ -12,3 +12,12 @@ Two opposing Smart Cameras point left/right and downward 45°, camera 1 and came
 ![Obstacle sequence](../hardware/diagrams/obstacle-navigation.png)
 
 The planned start logic would distinguish a parking start via front-ultrasonic wall readings and choose obstacle mode automatically. **That classifier is not implemented in the latest pasted V6 code.** Autonomous parking is also not implemented.
+
+
+## Extended technical explanation and sources
+
+- [Open Challenge Implementation And Evidence](research/10-open-challenge-implementation-and-evidence.md)
+- [Obstacle Challenge Implemented Pieces And Deadlock](research/11-obstacle-challenge-implemented-pieces-and-deadlock.md)
+- [Code History State Machine And Source Audit](research/12-code-history-state-machine-and-source-audit.md)
+
+See also the [Evidence matrix](EVIDENCE_MATRIX.md). The detailed studies are expanded from the original chapter without changing the team-provided measurements.

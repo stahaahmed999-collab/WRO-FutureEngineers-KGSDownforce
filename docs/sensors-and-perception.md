@@ -21,3 +21,11 @@ The camera units have their **own separate 3.7 V, 950 mAh batteries**. See [powe
 
 ## Measured calibration discussion
 The CyberPi chassis is physically tilted 30°. The team tested 90° turns with correction angles 25° through 35° in 1° increments, 10 repeats per angle except 13 at 30°: **113 total turns**. Best observed setting was 30°, with approximate ±1.75° heading deviation vs roughly ±15° without correction, an approximately **88.3% reduction in reported error magnitude**. The source now uses `TILT=math.radians(29)`; unlike the best-setting claim, that current 29° setting has not been separately reported as achieving ±1.75°.
+
+
+## Extended technical explanation and sources
+
+- [Sensors Placement And Measurement Limitations](research/06-sensors-placement-and-measurement-limitations.md)
+- [Gyroscope Mounting Calibration Study](research/08-gyroscope-mounting-calibration-study.md)
+
+See also the [Evidence matrix](EVIDENCE_MATRIX.md). The detailed studies are expanded from the original chapter without changing the team-provided measurements.

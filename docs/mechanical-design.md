@@ -46,3 +46,12 @@ The 125 g coin stack was snug-fit into a U-joint under the motor; the U-joint is
 - Lateral acceleration for turning is proportional to squared driving speed: a=v²/r. This explains sensitivity to driving speed, but exact turn radius and traction coefficient are not measured.
 
 ![Annotated blueprint](../hardware/diagrams/downforce-v4-annotated-blueprint.png)
+
+
+## Extended technical explanation and sources
+
+- [Dimensional Model And Mechanical Packaging](research/03-dimensional-model-and-mechanical-packaging.md)
+- [Steering Geometry And Tire Floor Interaction](research/04-steering-geometry-and-tire-floor-interaction.md)
+- [Drivetrain Gearing And Kinematics](research/05-drivetrain-gearing-and-kinematics.md)
+
+See also the [Evidence matrix](EVIDENCE_MATRIX.md). The detailed studies are expanded from the original chapter without changing the team-provided measurements.

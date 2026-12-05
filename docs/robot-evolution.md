@@ -59,3 +59,11 @@ V4 replaced the prebuilt platform with an adjustable Makeblock beam, bracket and
 | Development focus | Reliable wall readings, Nationals performance | Maneuverability, vision response, high-speed stability |
 
 **Hardware versions versus code versions:** `WRO26v5.py` and `WRO26v6.py` are code revisions. There is no physical robot V5 or V6.
+
+
+## Extended technical explanation and sources
+
+- [Design Evolution V1 V2 V3 And V4](research/02-design-evolution-v1-v2-v3-and-v4.md)
+- [Project Framing And Evidence Integrity](research/01-project-framing-and-evidence-integrity.md)
+
+See also the [Evidence matrix](EVIDENCE_MATRIX.md). The detailed studies are expanded from the original chapter without changing the team-provided measurements.

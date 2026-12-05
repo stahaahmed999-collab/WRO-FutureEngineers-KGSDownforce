@@ -55,3 +55,13 @@ The uncorrected angle error was reported as ~±15°. Reduction in error magnitud
 
 ## Evidence boundaries
 Team statements and photographs are firsthand descriptions. Calculations are explicitly labeled theoretical. Interpolated trend figures are illustrative. No nonexistent lab notebook, per-run statistics, or completed obstacle tests are asserted.
+
+
+## Extended technical explanation and sources
+
+- [Gyroscope Mounting Calibration Study](research/08-gyroscope-mounting-calibration-study.md)
+- [Speed And Steering Optimization](research/09-speed-and-steering-optimization.md)
+- [Open Challenge Implementation And Evidence](research/10-open-challenge-implementation-and-evidence.md)
+- [Evidence Matrix And Future Test Plans](research/14-evidence-matrix-and-future-test-plans.md)
+
+See also the [Evidence matrix](EVIDENCE_MATRIX.md). The detailed studies are expanded from the original chapter without changing the team-provided measurements.

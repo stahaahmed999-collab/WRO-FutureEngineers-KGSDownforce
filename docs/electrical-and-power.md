@@ -19,3 +19,11 @@ Each camera battery module is documented as offering a regulated 5 V output with
 The rear wheel motor's external gear pair is 66 teeth (motor) to 30 teeth (axle), with idealized axle rotational speed 66/30 = 2.2 times the motor gear's rotation; torque at the axle is correspondingly lower before losses. **This gear ratio is separate from the motor's internal gearbox.**
 
 **Assembly check:** Route each Smart Camera to its own battery power output, keep steering and wheel motion unobstructed, and verify motor/servo/sensor wiring against the physical robot before energizing. The block diagram does not claim exact connector pin assignments.
+
+
+## Extended technical explanation and sources
+
+- [Power Architecture And Electrical Integration](research/07-power-architecture-and-electrical-integration.md)
+- [Sensors Placement And Measurement Limitations](research/06-sensors-placement-and-measurement-limitations.md)
+
+See also the [Evidence matrix](EVIDENCE_MATRIX.md). The detailed studies are expanded from the original chapter without changing the team-provided measurements.

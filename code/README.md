@@ -38,3 +38,12 @@ The repository records actual progress, including unresolved bugs. The Open Chal
 ![Open Challenge flowchart](../hardware/diagrams/open-navigation.png)
 
 ![Obstacle Challenge development flowchart](../hardware/diagrams/obstacle-navigation.png)
+
+## Authoritative current code review
+
+See [V6_SOURCE_AUDIT.md](latest-submitted/V6_SOURCE_AUDIT.md) for a function-by-function review of the final user-supplied combined source, code-first precedence rules, and outstanding startup/obstacle issues.
+
+
+## Extended V6 source commentary
+
+See [V6 function/state deep dive](V6_DEEP_DIVE.md) and [full V6 source audit](latest-submitted/V6_SOURCE_AUDIT.md).
