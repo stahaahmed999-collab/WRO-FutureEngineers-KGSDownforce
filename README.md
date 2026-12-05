@@ -6,6 +6,18 @@
 
 Team Downforce documents four physical autonomous-vehicle versions, the final V4 hardware, the actual development journey, code history and current engineering limits. The final V4 is a **custom Makeblock vehicle**, with a front rigid two-wheel steering assembly, single-motor geared rear drive, two mirrored Smart Cameras, three battery sources and rear stabilizing structures. The greatest improvement over V3, as identified by the team, was **turning and steering capability**.
 
+## Meet Team KGS Downforce
+
+<p align="center">
+  <img src="media/team.jpeg" alt="The three members of Team KGS Downforce in their team uniforms" width="820">
+</p>
+
+<p align="center"><em>Team KGS Downforce — WRO Future Engineers 2026</em></p>
+
+Our three-member team developed and refined the robot through V1–V4. The team reports that everyone contributed to coding, testing and hardware development, with **Ziyad** taking a leading role in programming. This is the team's original photograph, included directly in the GitHub README so it is visible when the repository opens.
+
+[Open the full-resolution team photograph](media/team.jpeg)
+
 **Evidence status:** Open Challenge was physically tested. Obstacle navigation is **incomplete**: color-triggered turns have been observed, but braking slip and heading errors remain unresolved. Autonomous parking is not implemented. The newest V6 source is an **unverified development revision**, not proof of a completed obstacle run.
 
 
