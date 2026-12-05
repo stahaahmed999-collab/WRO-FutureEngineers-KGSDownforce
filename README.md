@@ -554,6 +554,5 @@ These issues are disclosed to keep the robot report reproducible and code-faithf
 - **Code-first caveat:** latest V6 contains a reachable front-ultrasonic automatic mode dispatcher and the team reports it tested successfully. Duplicate button-A handlers and obstacle-mode state dependencies remain; do not infer that the complete Obstacle Challenge is validated.
 - **Team & development:** shared programming, largest code contribution from **Ziyad**; physical progression **June V1 → July V2 → August–September V3 → October–December V4**. The team reports a live GitHub repository with historical commits and successful full rebuilds; commit IDs were not supplied.
 
-![Team KGS Downforce — original team photograph](media/team.jpeg)
 
 See [December verification: batteries and sensors](docs/research/15-december-verification-batteries-sensors-and-camera-validation.md), [obstacle heading and braking](docs/research/16-december-verification-obstacle-braking-heading-and-working-demonstrations.md), and [reproducibility and team history](docs/research/17-reproducibility-team-roles-schedule-and-judging-evidence.md).
